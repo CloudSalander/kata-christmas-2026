@@ -6,10 +6,12 @@ class Lottery {
 
     private string $winningNumber;
     private array $purchasedNumbers;
+    private array $winningNumbers;
 
     public function __construct() {
         $this->winningNumber = $this->generateNumber();
         $this->purchasedNumbers = [];
+        $this->winningNumbers = [];
     }
 
     public function buyNumber(): void {
@@ -26,5 +28,9 @@ class Lottery {
             $number .= random_int(0,9);
         }
         return $number;
+    }
+
+    private function checkNumbers(): void {
+        
     }
 }
