@@ -5,10 +5,19 @@ class Lottery {
     const N = 5;
 
     private string $winningNumber;
+    private array $purchasedNumbers;
 
     public function __construct() {
         $this->winningNumber = $this->generateNumber();
-        var_dump($this->winningNumber);
+        $this->purchasedNumbers = [];
+    }
+
+    public function buyNumber(): void {
+        $number = $this->generateNumber();
+        while(in_array($number,$this->purchasedNumbers)) {
+            $number = $this->generateNumber();
+        }
+        array_push($this->purchasedNumbers,$number);
     }
 
     private function generateNumber(): string {
